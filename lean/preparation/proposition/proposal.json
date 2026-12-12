@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s\\ge 1$ and let $f_1,\\ldots,f_s\\in\\mathbb{Z}[X]$",
+      "id": "finite-integer-polynomial-family",
+      "lean_fragment": "∀ fs : Finset (Polynomial ℤ),\n  fs.Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonconstant",
+      "id": "nonconstant",
+      "lean_fragment": "1 ≤ f.degree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "irreducible polynomials",
+      "id": "irreducibility",
+      "lean_fragment": "Irreducible f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive leading coefficients",
+      "id": "positive-leading-coefficients",
+      "lean_fragment": "0 < f.leadingCoeff",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that no integer greater than one divides $\\prod_{i=1}^{s}f_i(m)$ for every $m\\in\\mathbb{Z}$.",
+      "id": "no-fixed-divisor-of-the-product",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → ∃ m : ℤ, ∀ f ∈ fs, ¬ ((p : ℤ) ∣ f.eval m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every prime $p$ there is an integer $m$ such that $p\\nmid f_i(m)$ for every $1\\le i\\le s$",
+      "id": "one-local-witness-per-prime",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → ∃ m : ℤ, ∀ f ∈ fs, ¬ ((p : ℤ) ∣ f.eval m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the values $f_1(n),\\ldots,f_s(n)$ are all prime",
+      "id": "simultaneous-positive-prime-values",
+      "lean_fragment": "∀ f ∈ fs, Nat.Prime (Int.toNat (f.eval (n : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many positive integers $n$ for which the values $f_1(n),\\ldots,f_s(n)$ are all prime?",
+      "id": "infinitely-many-positive-inputs",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n ∧ ∀ f ∈ fs, Nat.Prime (Int.toNat (f.eval (n : ℤ)))}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c6524270ec9697ba089fc1f0dc995faa2432396",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes joint admissibility and asks for infinitely many positive inputs at which all values in a finite family are prime.",
+      "credit": "Andrzej Schinzel proposed the hypothesis in his joint paper with Wacław Sierpiński. The subsequent erratum restores irreducibility. Alexei Skorobogatov and Efthymios Sofos proved that, for fixed degrees, almost all admissible tuples ordered by coefficient height have a common prime input.",
+      "motivation": "A prime obstructs infinitely many common prime inputs if every input makes at least one member divisible by that prime. At a common prime input, one of the polynomials must then equal the obstructing prime, which can happen only finitely often. Schinzel asked whether excluding every such obstruction suffices.",
+      "statement": "Are there infinitely many positive integers $n$ for which the values $f_1(n),\\ldots,f_s(n)$ are all prime?",
+      "title": "Schinzel’s Hypothesis H"
+    },
+    "zh": {
+      "contribution": "Lean 命题把联合局部条件写成逐素数的要求，并询问是否有无穷多个正整数输入使有限多项式族同时取素数值。",
+      "credit": "Andrzej Schinzel 在与 Wacław Sierpiński 合著的论文中提出这一猜想，随后发表的勘误补入不可约条件。Alexei Skorobogatov 和 Efthymios Sofos 证明，固定各多项式的次数并按系数高度排序时，几乎所有可容许元组都存在共同的素数取值输入。",
+      "motivation": "如果每个输入都使某个多项式的值被同一个素数整除，那么全族同时取素数值时，至少有一个多项式的值必须等于该素数。这样的输入至多有有限多个。Schinzel 问，排除每个这类障碍是否足以保证无穷多解。",
+      "statement": "是否存在无穷多个正整数 $n$，使 $f_1(n),\\ldots,f_s(n)$ 都是素数？",
+      "title": "Schinzel 假设 H"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-195541-31A4-SchinzelHypothesisH",
+  "review_scope": {
+    "boundary_cases": "The empty case is tautological if admitted by the source’s natural number convention. Corrected irreducibility and Condition S rule out constant candidates with positive leading coefficient. Positive primality excludes negative values, zero and one, and the infinitude claim allows deletion of zero as an input.",
+    "correspondence": {
+      "conclusion": "The set of positive natural inputs at which each polynomial has a positive prime value is infinite.",
+      "correspondence": "Reordering or removing duplicates preserves all pointwise clauses and the prime divisors of every product value. Removing the possible input zero preserves infinitude, and Int.toNat tests positive primality at each chosen input.",
+      "definitions": "The source uses a finite family of univariate integer polynomials. Lean uses a finite set of the same polynomials and evaluates each member in the integers.",
+      "hypotheses": "Nonemptiness and the conditions on degree, irreducibility, and leading coefficient cover the source family. The primewise common integer witness is equivalent to the absence of a fixed divisor greater than one of the product.",
+      "reviewer": "site-review-_VgcrVC0O6_yifCXANg7DjA8yazx1XlFdDlIrb9fBbg",
+      "scope": "The target records the full simultaneous conjecture for arbitrary finite families and degrees. The density-one result of Skorobogatov and Sofos addresses existence for almost all tuples of fixed degrees under coefficient-height ordering.",
+      "source_statement": "Andrzej Schinzel’s Hypothesis H on printed page 188 of the 1958 Acta Arithmetica paper states that infinitely many natural inputs make all members prime under the conditions of H₀. The 1959 erratum on page 259 restores irreducibility to H₀."
+    },
+    "dependencies": "The equivalence uses elementary prime divisibility, integer polynomial congruences, the sign behavior of Int.toNat, and the finiteness of bounded subsets of the natural numbers. The frozen file imports Mathlib. The fixed Formal Conjectures declaration Schinzel.schinzel_conjecture is marked research open and has a sorry placeholder.",
+    "domains": "The family consists of polynomials over the integers. Local primes are positive natural primes considered as integer divisors, local witnesses range over the integers, and successful inputs are positive naturals evaluated in the integers.",
+    "nonvacuity": "The singleton X and the pair X and X plus two satisfy the hypotheses. X squared plus one is primitive and irreducible, has positive leading coefficient, and gives the local witness zero at every prime because its value there is one.",
+    "preparer": "site-publication-5c6524270ec9697ba089fc1f0dc995faa2432396",
+    "reviewer": "site-review-_VgcrVC0O6_yifCXANg7DjA8yazx1XlFdDlIrb9fBbg",
+    "source_sha256": "f1323579dc400f545bcb75a24a8a4d3a9bc5c3a3b59697c77b91b9af3317a216",
+    "target_digest": "eae458bc49ac6ce1f60c2f1aa749a77b9675ea947f54fc872d30a6e38bea9aa3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrzej Schinzel"
+    ],
+    "locator": "Acta Arithmetica 4 (1958), p. 188, Hypothèse de A. Schinzel, condition S and Hypothesis H. The erratum in Acta Arithmetica 5 (1959), p. 259, restores irreducibility.",
+    "path": "README.md",
+    "prior_credit": "Andrzej Schinzel proposed the hypothesis as credited in the paper jointly authored with Wacław Sierpiński. Alexei N. Skorobogatov and Efthymios Sofos proved the existence of a simultaneous prime input for a density-one set of admissible tuples ordered by coefficient height.",
+    "revision": "5c6524270ec9697ba089fc1f0dc995faa2432396",
+    "sha256": "f1323579dc400f545bcb75a24a8a4d3a9bc5c3a3b59697c77b91b9af3317a216"
+  },
+  "source_digest": "f1323579dc400f545bcb75a24a8a4d3a9bc5c3a3b59697c77b91b9af3317a216",
+  "sources": {
+    "README.md": {
+      "sha256": "f1323579dc400f545bcb75a24a8a4d3a9bc5c3a3b59697c77b91b9af3317a216"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ fs : Finset (Polynomial ℤ),\n  fs.Nonempty →\n  (∀ f ∈ fs, 1 ≤ f.degree ∧ Irreducible f ∧ 0 < f.leadingCoeff) →\n  (∀ p : ℕ, Nat.Prime p → ∃ m : ℤ, ∀ f ∈ fs, ¬ ((p : ℤ) ∣ f.eval m)) →\n  Set.Infinite {n : ℕ | 0 < n ∧ ∀ f ∈ fs, Nat.Prime (Int.toNat (f.eval (n : ℤ)))}\n)\n",
+    "state": "preparing",
+    "target_digest": "eae458bc49ac6ce1f60c2f1aa749a77b9675ea947f54fc872d30a6e38bea9aa3"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty list, if allowed by the convention for natural numbers, has empty product one and satisfies the conclusion at every positive integer.",
+      "clause": "finite-integer-polynomial-family",
+      "conclusion": "A common prime input for the set of distinct entries is a common prime input for the original list, including each repeated occurrence.",
+      "definitions": "Polynomial ℤ is the univariate polynomial ring over the integers, and a Finset of its elements is an unordered finite family.",
+      "dependencies": "Each pointwise condition depends only on membership. Removing repetitions preserves the prime divisors of the product value at each input and hence preserves Condition S.",
+      "hypotheses": "Every nonempty finite list has a nonempty set of distinct entries, and every nonempty finite set can be listed.",
+      "nonvacuity": "The singleton consisting of the polynomial X has one member, and evaluation at one gives the local witness for every prime.",
+      "quantifiers": "The outer universal quantifier ranges over every finite set of integer polynomials, and the implication with fs.Nonempty restricts the claim to families with at least one member.",
+      "scope_and_credit": "The indexed family in Schinzel’s Hypothesis H on printed page 188 and the finite set in Lean have the same conjectural scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial fails the degree and leading coefficient conditions. A positive constant greater than one would give a fixed prime divisor, and the constant one is a unit.",
+      "clause": "nonconstant",
+      "conclusion": "Each qualifying polynomial has positive degree, so a positive leading coefficient makes its values eventually positive along the natural inputs.",
+      "definitions": "Polynomial.degree is the degree in the natural numbers with a bottom element, with bottom for the zero polynomial and zero for every nonzero constant.",
+      "dependencies": "The deduction for positive constants uses Condition S, and the exclusion of one uses irreducibility in the integer polynomial ring.",
+      "hypotheses": "The inequality requires degree at least one, which is precisely the nonconstant condition for an integer polynomial.",
+      "nonvacuity": "The polynomial X has degree exactly one, so the lower bound retains the linear case.",
+      "quantifiers": "The degree inequality holds for each polynomial f in the finite set.",
+      "scope_and_credit": "The degree condition preserves the scope of corrected Hypothesis H because its remaining hypotheses already exclude constants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any prime dividing the content of an integer polynomial divides all its values and hence all products for the whole family. Condition S therefore makes every member primitive, so Gauss’s lemma also gives equivalence with rational irreducibility here.",
+      "clause": "irreducibility",
+      "conclusion": "No polynomial with a factorization into two nonunits can qualify for the simultaneous prime conclusion.",
+      "definitions": "Irreducible f means that f is a nonunit and that every factorization of f has a unit factor.",
+      "dependencies": "This clause uses Mathlib’s ring theoretic Irreducible predicate on Polynomial ℤ and the wording of the 1959 correction.",
+      "hypotheses": "The 1959 erratum explicitly restores the omitted word irréductibles in Hypothesis H₀, whose conditions are inherited by H on printed page 188.",
+      "nonvacuity": "The primitive degree one polynomial X is irreducible in the integer polynomial ring.",
+      "quantifiers": "Every member of the finite set is required to be irreducible in the same integer polynomial ring.",
+      "scope_and_credit": "The irreducibility requirement belongs to Schinzel’s corrected hypothesis in the paper coauthored with Wacław Sierpiński.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A polynomial with positive leading coefficient can take negative or zero values at some small positive inputs. The conclusion counts only inputs at which the actual values are positive primes.",
+      "clause": "positive-leading-coefficients",
+      "conclusion": "Every member is positive for all sufficiently large positive inputs, and finiteness gives a common threshold for the whole family.",
+      "definitions": "Polynomial.leadingCoeff is the coefficient of the highest degree term for each nonzero polynomial.",
+      "dependencies": "The common threshold follows from positive degree, the dominance of each leading term at large positive inputs, and finiteness of the family.",
+      "hypotheses": "The original and corrected versions of H₀ both require a positive coefficient of the highest power, and H uses those hypotheses.",
+      "nonvacuity": "The polynomial X has leading coefficient one and meets the strict positivity requirement.",
+      "quantifiers": "The leading coefficient inequality holds for each member of the finite set.",
+      "scope_and_credit": "The strict sign restriction reproduces the coefficient condition in Schinzel’s statement on printed page 188 and in the erratum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every prime divides zero, so a zero product value cannot witness avoidance of any prime. Negative product values are covered by integer divisibility.",
+      "clause": "no-fixed-divisor-of-the-product",
+      "conclusion": "At a witness input for p, the finite product avoids p exactly when each factor avoids p because a prime divides a finite integer product if and only if it divides a factor.",
+      "definitions": "A fixed divisor of the product is a positive divisor common to the product values at every integer input.",
+      "dependencies": "The equivalence uses existence of a prime factor for positive integers greater than one and the prime divisor property in the integers.",
+      "hypotheses": "A common divisor greater than one would give a common prime divisor by taking a prime factor, and a common prime divisor itself exceeds one.",
+      "nonvacuity": "For the singleton X, the product value at one is one, which has no prime divisor.",
+      "quantifiers": "Negating the existence of a divisor greater than one that divides all product values is equivalent to requiring, for each prime p, an integer m at which p fails to divide the product.",
+      "scope_and_credit": "This is precisely Condition S on printed page 188, which the erratum repeats for the corrected hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomials X and X plus one individually admit a witness at two, but at every integer one of the two is even and the pair has no joint witness.",
+      "clause": "one-local-witness-per-prime",
+      "conclusion": "The primewise avoidance is joint, since it supplies a residue class in which all the polynomial values avoid divisibility by p.",
+      "definitions": "Casting a natural prime p to the integers compares the same positive prime divisor with each integer evaluation f.eval m.",
+      "dependencies": "The residue class formulation uses compatibility of integer polynomial evaluation with reduction modulo a prime.",
+      "hypotheses": "Integer polynomial evaluation preserves congruences, so one may replace a witness by its nonnegative representative modulo p without affecting any member’s divisibility at p.",
+      "nonvacuity": "The pair X and X plus two has a joint odd witness at two, and at each odd prime it excludes at most two residue classes, leaving a common witness.",
+      "quantifiers": "The existential integer m is chosen after p and before the universal quantifier over the members, so a single m serves the entire family at that prime.",
+      "scope_and_credit": "The frozen quantifier order makes the common input in Schinzel’s product condition explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Evaluation of X minus three at one gives minus two and is excluded by Int.toNat. Zero and one are also excluded by Nat.Prime, while two qualifies.",
+      "clause": "simultaneous-positive-prime-values",
+      "conclusion": "Each member takes a positive prime value at the shared input, and those prime values may coincide.",
+      "definitions": "Int.toNat sends negative integers to zero and preserves nonnegative integers. Nat.Prime on the result therefore holds exactly when the original integer value is a positive prime.",
+      "dependencies": "The correspondence uses the behavior of Int.toNat on negative and nonnegative integers and the fact that Nat.Prime excludes zero and one.",
+      "hypotheses": "The input n is cast to the integers for polynomial evaluation, and the set condition requires n to be greater than zero.",
+      "nonvacuity": "The admissible pair X and X plus two evaluates to three and five at the common input three.",
+      "quantifiers": "For a fixed input n, the universal quantifier tests every member of the finite set at that same n.",
+      "scope_and_credit": "Schinzel’s wording sont premiers applies to the values at one shared input. The pairwise distinctness in Skorobogatov and Sofos’s average theorem belongs to that theorem’s statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting the possible input zero has no effect on infinitude. Translating the variable by a nonnegative integer preserves all hypotheses and takes a witness to an input at least as large as the shift.",
+      "clause": "infinitely-many-positive-inputs",
+      "conclusion": "Infinitude of this subset of the natural numbers is equivalent to finding a common prime input above each natural bound.",
+      "definitions": "Requiring n to be greater than zero identifies the allowed natural inputs with the positive integers.",
+      "dependencies": "The equivalence with unboundedness uses finiteness of bounded subsets of the natural numbers. The translation argument uses the polynomial ring automorphism given by shifting the variable and the preservation of product divisibility under an integer shift.",
+      "hypotheses": "The infinitude conclusion follows the three antecedents on nonemptiness, the conditions on each polynomial, and the joint local condition.",
+      "nonvacuity": "For the admissible singleton X, the conclusion specializes to the infinitude of the ordinary primes.",
+      "quantifiers": "Set.Infinite applies to the set of distinct natural inputs satisfying the common primality predicate and strict positivity.",
+      "scope_and_credit": "The target is Hypothesis H on printed page 188, which states infinitude. The adjacent translation argument applies to the corrected H₀ and yields H.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27370c7ac67399692fb6d5d080f2717f7d3292fd6456f01f843f30075ee31ee9",
+  "repository": "lean4human/L4H-20261212-195541-31A4-SchinzelHypothesisH",
+  "reviewer_operation": "site-review-_VgcrVC0O6_yifCXANg7DjA8yazx1XlFdDlIrb9fBbg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed page 188, Schinzel and Sierpiński give Condition S in H₀ and state H with the same hypotheses and infinitely many natural numbers at which all the values are prime. The 1959 erratum on page 259 restores irreducibility to H₀. The original argument shifting all polynomials by the same natural number still applies after correction, since a shift is an automorphism of the integer polynomial ring and a bijection on integer inputs. Thus the corrected one-witness H₀ is equivalent to the infinite form H. The frozen target reproduces every clause. A fixed divisor greater than one would give a fixed prime divisor, and avoiding a given prime in the product is equivalent to avoiding it in every factor at a single input. Repetitions affect neither that criterion nor primality of every value. Degree at least one follows from positive leading coefficient, irreducibility, and Condition S as explained in the degree clause. Restricting natural inputs to positive ones discards at most zero. The fixed Formal Conjectures snapshot uses natural local witnesses and absolute values in the conclusion, which gives an equivalent infinitude claim since witnesses can be reduced modulo the given prime and all members of a finite family are eventually positive. It contains a placeholder proof. Skorobogatov and Sofos’s Theorem 1.2 with modulus one gives one common prime input for a density-one set of tuples of fixed degrees ordered by height. Browning, Sofos and Teräväinen’s version dated 21 May 2026 describes the still-open singleton case X squared plus one in the opening paragraph of the introduction.",
+  "source_digest": "f1323579dc400f545bcb75a24a8a4d3a9bc5c3a3b59697c77b91b9af3317a216",
+  "target_id": "proposition"
+}
