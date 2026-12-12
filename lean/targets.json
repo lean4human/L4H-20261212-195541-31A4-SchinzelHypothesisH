@@ -24,6 +24,30 @@
           "value": "把联合局部条件写成逐素数的量词，检验该条件是否足以保证每个满足条件的多项式族都有无穷多个共同的素数取值输入。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty case is tautological if admitted by the source’s natural number convention. Corrected irreducibility and Condition S rule out constant candidates with positive leading coefficient. Positive primality excludes negative values, zero and one, and the infinitude claim allows deletion of zero as an input.",
+        "correspondence": {
+          "conclusion": "The set of positive natural inputs at which each polynomial has a positive prime value is infinite.",
+          "correspondence": "Reordering or removing duplicates preserves all pointwise clauses and the prime divisors of every product value. Removing the possible input zero preserves infinitude, and Int.toNat tests positive primality at each chosen input.",
+          "definitions": "The source uses a finite family of univariate integer polynomials. Lean uses a finite set of the same polynomials and evaluates each member in the integers.",
+          "hypotheses": "Nonemptiness and the conditions on degree, irreducibility, and leading coefficient cover the source family. The primewise common integer witness is equivalent to the absence of a fixed divisor greater than one of the product.",
+          "reviewer": "site-review-_VgcrVC0O6_yifCXANg7DjA8yazx1XlFdDlIrb9fBbg",
+          "scope": "The target records the full simultaneous conjecture for arbitrary finite families and degrees. The density-one result of Skorobogatov and Sofos addresses existence for almost all tuples of fixed degrees under coefficient-height ordering.",
+          "source_statement": "Andrzej Schinzel’s Hypothesis H on printed page 188 of the 1958 Acta Arithmetica paper states that infinitely many natural inputs make all members prime under the conditions of H₀. The 1959 erratum on page 259 restores irreducibility to H₀."
+        },
+        "dependencies": "The equivalence uses elementary prime divisibility, integer polynomial congruences, the sign behavior of Int.toNat, and the finiteness of bounded subsets of the natural numbers. The frozen file imports Mathlib. The fixed Formal Conjectures declaration Schinzel.schinzel_conjecture is marked research open and has a sorry placeholder.",
+        "domains": "The family consists of polynomials over the integers. Local primes are positive natural primes considered as integer divisors, local witnesses range over the integers, and successful inputs are positive naturals evaluated in the integers.",
+        "evidence": {
+          "audit_sha256": "0a356e7bee37b6bf5c8d74e08d151ca61d234a91c8ac572e4f9a9babcf533a5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27370c7ac67399692fb6d5d080f2717f7d3292fd6456f01f843f30075ee31ee9"
+        },
+        "nonvacuity": "The singleton X and the pair X and X plus two satisfy the hypotheses. X squared plus one is primitive and irreducible, has positive leading coefficient, and gives the local witness zero at every prime because its value there is one.",
+        "preparer": "site-publication-5c6524270ec9697ba089fc1f0dc995faa2432396",
+        "reviewer": "site-review-_VgcrVC0O6_yifCXANg7DjA8yazx1XlFdDlIrb9fBbg",
+        "source_sha256": "f1323579dc400f545bcb75a24a8a4d3a9bc5c3a3b59697c77b91b9af3317a216",
+        "target_digest": "eae458bc49ac6ce1f60c2f1aa749a77b9675ea947f54fc872d30a6e38bea9aa3"
+      },
       "source": {
         "authors": [
           "Andrzej Schinzel"
@@ -34,7 +58,7 @@
         "revision": "5c6524270ec9697ba089fc1f0dc995faa2432396",
         "sha256": "f1323579dc400f545bcb75a24a8a4d3a9bc5c3a3b59697c77b91b9af3317a216"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eae458bc49ac6ce1f60c2f1aa749a77b9675ea947f54fc872d30a6e38bea9aa3"
     }
   }
