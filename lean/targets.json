@@ -31,8 +31,8 @@
         "locator": "Acta Arithmetica 4 (1958), p. 188, Hypothèse de A. Schinzel, condition S and Hypothesis H. The erratum in Acta Arithmetica 5 (1959), p. 259, restores irreducibility.",
         "path": "README.md",
         "prior_credit": "Andrzej Schinzel proposed the hypothesis as credited in the paper jointly authored with Wacław Sierpiński. Alexei N. Skorobogatov and Efthymios Sofos proved the existence of a simultaneous prime input for a density-one set of admissible tuples ordered by coefficient height.",
-        "revision": "ef815cbe7454b6da9ef60f94a7793031edc43a38",
-        "sha256": "db3fdfdd28e3fb8dc73e663bd96aa74a05fefde57fba04ae29c84162b893d3d2"
+        "revision": "5c6524270ec9697ba089fc1f0dc995faa2432396",
+        "sha256": "f1323579dc400f545bcb75a24a8a4d3a9bc5c3a3b59697c77b91b9af3317a216"
       },
       "state": "preparing",
       "target_digest": "eae458bc49ac6ce1f60c2f1aa749a77b9675ea947f54fc872d30a6e38bea9aa3"
