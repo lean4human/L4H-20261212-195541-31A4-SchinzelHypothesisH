@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-195541-31A4-SchinzelHypothesisH",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many positive integers $n$ for which the values $f_1(n),\\ldots,f_s(n)$ are all prime?",
+          "title": "Schinzel’s Hypothesis H",
+          "value": "The target specifies the joint local condition and asks whether it suffices for infinitely many common prime inputs to every admissible family."
+        },
+        "zh": {
+          "statement": "是否存在无穷多个正整数 $n$，使 $f_1(n),\\ldots,f_s(n)$ 都是素数？",
+          "title": "Schinzel 假设 H",
+          "value": "把联合局部条件写成逐素数的量词，检验该条件是否足以保证每个满足条件的多项式族都有无穷多个共同的素数取值输入。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrzej Schinzel"
+        ],
+        "locator": "Acta Arithmetica 4 (1958), p. 188, Hypothèse de A. Schinzel, condition S and Hypothesis H. The erratum in Acta Arithmetica 5 (1959), p. 259, restores irreducibility.",
+        "path": "README.md",
+        "prior_credit": "Andrzej Schinzel proposed the hypothesis as credited in the paper jointly authored with Wacław Sierpiński. Alexei N. Skorobogatov and Efthymios Sofos proved the existence of a simultaneous prime input for a density-one set of admissible tuples ordered by coefficient height.",
+        "revision": "ef815cbe7454b6da9ef60f94a7793031edc43a38",
+        "sha256": "db3fdfdd28e3fb8dc73e663bd96aa74a05fefde57fba04ae29c84162b893d3d2"
+      },
+      "state": "preparing",
+      "target_digest": "eae458bc49ac6ce1f60c2f1aa749a77b9675ea947f54fc872d30a6e38bea9aa3"
+    }
+  }
 }
